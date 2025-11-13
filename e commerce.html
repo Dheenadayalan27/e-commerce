@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Commerce Website</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background: #f4f4f4;
+    }
+    header {
+        background: #333;
+        color: #fff;
+        padding: 15px 0;
+        text-align: center;
+    }
+    nav ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        background: #444;
+    }
+    nav ul li {
+        margin: 0 15px;
+    }
+    nav ul li a {
+        color: white;
+        text-decoration: none;
+        padding: 10px;
+    }
+    nav ul li a:hover {
+        background: #666;
+        border-radius: 5px;
+    }
+    section {
+        background: white;
+        margin: 20px auto;
+        padding: 20px;
+        width: 80%;
+        border-radius: 8px;
+        box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+    input, button {
+        padding: 10px;
+        margin: 5px 0;
+        width: 100%;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+    button {
+        background-color: #333;
+        color: white;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: #555;
+    }
+    .error {
+        color: red;
+        font-size: 0.9em;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>My E-Commerce Website</h1>
+</header>
+
+<!-- Navigation Menu -->
+<nav>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#products">Product Items</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="#about">About Us</a></li>
+    </ul>
+</nav>
+
+<!-- User Registration Form -->
+<section id="register">
+    <h2>User Registration</h2>
+    <form id="registerForm">
+        <label>Full Name:</label>
+        <input type="text" id="fullname" placeholder="Enter full name">
+        <span class="error" id="nameError"></span>
+
+        <label>Email:</label>
+        <input type="email" id="email" placeholder="Enter email">
+        <span class="error" id="emailError"></span>
+
+        <label>Password:</label>
+        <input type="password" id="password" placeholder="Enter password">
+        <span class="error" id="passwordError"></span>
+
+        <button type="submit">Register</button>
+    </form>
+</section>
+
+<!-- Login Form -->
+<section id="login">
+    <h2>Login</h2>
+    <form id="loginForm">
+        <label>Email:</label>
+        <input type="email" id="loginEmail" placeholder="Enter email">
+        <span class="error" id="loginEmailError"></span>
+
+        <label>Password:</label>
+        <input type="password" id="loginPassword" placeholder="Enter password">
+        <span class="error" id="loginPasswordError"></span>
+
+        <button type="submit">Login</button>
+    </form>
+</section>
+
+<!-- Orders, Wishlist, Reviews, Customer Care -->
+<section id="userDashboard">
+    <h2>User Dashboard</h2>
+
+    <h3>Orders List</h3>
+    <ul>
+        <li>Order #1001 - Delivered</li>
+        <li>Order #1002 - In Progress</li>
+        <li>Order #1003 - Cancelled</li>
+    </ul>
+
+    <h3>Wishlist</h3>
+    <ul>
+        <li>Smartphone X</li>
+        <li>Wireless Earbuds</li>
+        <li>Smartwatch Z</li>
+    </ul>
+
+    <h3>Comments & Reviews</h3>
+    <p>"Great product quality!" - User123</p>
+    <p>"Fast delivery!" - Shopper456</p>
+
+    <h3>Customer Care</h3>
+    <p>Email: support@myshop.com | Phone: +1 (800) 555-2025</p>
+
+    <h3>Reporting Options</h3>
+    <p>If you have issues with your orders, <a href="#contact">contact our support team</a>.</p>
+</section>
+
+<script>
+    // Registration validation
+    document.getElementById("registerForm").addEventListener("submit", function(e){
+        e.preventDefault();
+
+        let valid = true;
+
+        let fullname = document.getElementById("fullname").value.trim();
+        let email = document.getElementById("email").value.trim();
+        let password = document.getElementById("password").value.trim();
+
+        document.getElementById("nameError").textContent = "";
+        document.getElementById("emailError").textContent = "";
+        document.getElementById("passwordError").textContent = "";
+
+        if(fullname === ""){
+            document.getElementById("nameError").textContent = "Full name is required.";
+            valid = false;
+        }
+        if(email === "" || !email.includes("@")){
+            document.getElementById("emailError").textContent = "Valid email is required.";
+            valid = false;
+        }
+        if(password.length < 6){
+            document.getElementById("passwordError").textContent = "Password must be at least 6 characters.";
+            valid = false;
+        }
+
+        if(valid){
+            alert("Registration Successful!");
+            document.getElementById("registerForm").reset();
+        }
+    });
+
+    // Login validation
+    document.getElementById("loginForm").addEventListener("submit", function(e){
+        e.preventDefault();
+
+        let email = document.getElementById("loginEmail").value.trim();
+        let password = document.getElementById("loginPassword").value.trim();
+        let valid = true;
+
+        document.getElementById("loginEmailError").textContent = "";
+        document.getElementById("loginPasswordError").textContent = "";
+
+        if(email === "" || !email.includes("@")){
+            document.getElementById("loginEmailError").textContent = "Enter a valid email.";
+            valid = false;
+        }
+        if(password === ""){
+            document.getElementById("loginPasswordError").textContent = "Password is required.";
+            valid = false;
+        }
+
+        if(valid){
+            alert("Login Successful!");
+            document.getElementById("loginForm").reset();
+        }
+    });
+</script>
+
+</body>
+</html>
